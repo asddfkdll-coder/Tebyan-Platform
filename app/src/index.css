@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 190 33% 98%;
+    --foreground: 193 92% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 193 92% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 193 92% 14%;
+    --primary: 189 64% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 189 55% 93%;
+    --secondary-foreground: 193 92% 16%;
+    --muted: 195 20% 94%;
+    --muted-foreground: 193 25% 40%;
+    --accent: 75 29% 95%;
+    --accent-foreground: 75 35% 25%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 192 25% 89%;
+    --input: 192 25% 85%;
+    --ring: 188 53% 53%;
+    --radius: 0.75rem;
+    --sidebar-background: 194 83% 10%;
+    --sidebar-foreground: 190 30% 85%;
+    --sidebar-primary: 188 53% 53%;
+    --sidebar-primary-foreground: 193 92% 10%;
+    --sidebar-accent: 194 60% 16%;
+    --sidebar-accent-foreground: 190 40% 92%;
+    --sidebar-border: 194 50% 18%;
+    --sidebar-ring: 188 53% 53%;
+  }
+
+  .dark {
+    --background: 194 83% 8%;
+    --foreground: 190 40% 93%;
+    --card: 194 70% 12%;
+    --card-foreground: 190 40% 93%;
+    --popover: 194 70% 11%;
+    --popover-foreground: 190 40% 93%;
+    --primary: 188 53% 53%;
+    --primary-foreground: 193 92% 10%;
+    --secondary: 194 55% 18%;
+    --secondary-foreground: 190 40% 92%;
+    --muted: 194 45% 17%;
+    --muted-foreground: 191 20% 62%;
+    --accent: 75 25% 18%;
+    --accent-foreground: 75 35% 80%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 194 45% 20%;
+    --input: 194 45% 24%;
+    --ring: 188 53% 53%;
+    --sidebar-background: 194 83% 7%;
+    --sidebar-foreground: 190 30% 85%;
+    --sidebar-primary: 188 53% 53%;
+    --sidebar-primary-foreground: 193 92% 10%;
+    --sidebar-accent: 194 60% 16%;
+    --sidebar-accent-foreground: 190 40% 92%;
+    --sidebar-border: 194 50% 18%;
+    --sidebar-ring: 188 53% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-quran {
+    font-family: "Amiri", serif;
+    line-height: 2.2;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* نمط هندسي إسلامي خفيف للخلفيات */
+  .pattern-islamic {
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        hsl(var(--foreground) / 0.05) 1px,
+        transparent 0
+      );
+    background-size: 26px 26px;
+  }
+  .gradient-brand {
+    background: linear-gradient(135deg, #033644 0%, #1f7a8c 55%, #46b7c7 100%);
+  }
+  .gradient-olive {
+    background: linear-gradient(135deg, #4c5731 0%, #7d8d4e 100%);
+  }
+  .glass {
+    backdrop-filter: blur(12px);
+    background: hsl(var(--card) / 0.75);
+  }
+}
+
+/* شريط تمرير مخصص */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.35);
+  border-radius: 8px;
+}
+
+/* نبض زر التسجيل */
+@keyframes rec-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+.recording-pulse {
+  animation: rec-pulse 1.4s ease-out infinite;
+}
+
+@keyframes wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.wave-bar {
+  animation: wave-bar 1s ease-in-out infinite;
+  transform-origin: center;
+}
